@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Créditos{% endblock %}
+
+{% block content %}
+<h2>Lista de Créditos</h2>
+
+<a href="/creditos/crear/" class="btn btn-success mb-3">Nuevo Crédito</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in creditos %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.cliente }}</td>
+            <td>Q {{ c.monto }}</td>
+            <td>{{ c.fecha }}</td>
+            <td>
+                <a href="/creditos/detalle/{{ c.id }}/" class="btn btn-primary btn-sm">Ver</a>
+                <a href="/creditos/eliminar/{{ c.id }}/" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

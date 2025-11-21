@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Crédito{% endblock %}
+
+{% block content %}
+<h2>Detalle del Crédito</h2>
+
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>ID:</strong> {{ credito.id }}</li>
+    <li class="list-group-item"><strong>Cliente:</strong> {{ credito.cliente }}</li>
+    <li class="list-group-item"><strong>Monto:</strong> Q {{ credito.monto }}</li>
+    <li class="list-group-item"><strong>Fecha:</strong> {{ credito.fecha }}</li>
+</ul>
+
+<a href="/creditos/" class="btn btn-secondary">Regresar</a>
+
+{% endblock %}

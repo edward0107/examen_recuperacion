@@ -1,0 +1,32 @@
+{% extends "usuarios/base.html" %}
+
+{% block title %}Lista de Usuarios{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Usuarios Registrados</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in usuarios %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="text-center">No hay usuarios registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/usuarios/login/" class="btn btn-secondary">Cerrar</a>
+{% endblock %}
